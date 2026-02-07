@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tebak Kata - Mala Pasti Sempurna</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+        body {
+            background: #f0f2f5;
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .box {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        /* Judul dan nama developer */
+        .judul-container {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .judul-container h1 {
+            color: #1a73e8;
+            font-size: 1.8rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .judul-container .developer {
+            color: #666;
+            font-size: 1rem;
+            margin-top: 5px;
+            font-style: italic;
+        }
+        .foto-profil {
+            width: 100%;
+            height: auto;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+        #nama {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+        .peringatan {
+            text-align: center;
+            color: red;
+            font-weight: bold;
+            margin-bottom: 10px;
+            display: none;
+        }
+        /* INFO KATEGORI YANG AKAN DITEBAK */
+        .info-kategori {
+            text-align: center;
+            color: #1a73e8;
+            font-weight: bold;
+            font-size: 1.1rem;
+            background: #e8f0fe;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            display: none;
+        }
+        /* INFO KATEGORI SPESIFIK KATA */
+        .info-kata-kategori {
+            text-align: center;
+            color: #2e7d32;
+            font-weight: bold;
+            font-size: 1rem;
+            background: #e8f5e9;
+            padding: 8px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            display: none;
+        }
+        .kategori {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        .katBtn {
+            flex: 1 1 120px;
+            padding: 8px;
+            border: none;
+            border-radius: 8px;
+            background: #e8f0fe;
+            color: #1a73e8;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .katBtn.active {
+            background: #1a73e8;
+            color: white;
+        }
+        #info {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px;
+            background: #f8fafc;
+            border-radius: 10px;
+            margin: 15px 0;
+            font-size: 1.1rem;
+        }
+        #nyawa { color: red; }
+        #skor { color: green; }
+        #kata {
+            text-align: center;
+            font-size: 2rem;
+            letter-spacing: 10px;
+            margin: 20px 0;
+            padding: 20px;
+            background: #f8fafc;
+            border-radius: 10px;
+            font-weight: bold;
+        }
+        .huruf {
+            text-align: center;
+            margin: 20px 0;
+        }
+        .hBtn {
+            width: 40px;
+            height: 40px;
+            margin: 3px;
+            border: none;
+            border-radius: 8px;
+            background: #1a73e8;
+            color: white;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .hBtn:disabled {
+            background: #9aa0a6;
+            cursor: not-allowed;
+        }
+        .btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 5px 0;
+        }
+        #mulai { background: green; color: white; }
+        #ulang { background: orange; color: black; display: none; }
+        #hasil {
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin: 15px 0;
+            padding: 15px;
+            border-radius: 10px;
+            display: none;
+        }
+        .menang { background: #d9fdd3; color: green; }
+        .kalah { background: #ffebee; color: red; }
+        .leader {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px;
+            border-bottom: 1px solid #f0f2f5;
+        }
+        .rank1 { background: #fff9c4; font-weight: bold; }
+        .rank2 { background: #f5f5f5; font-weight: bold; }
+        .rank3 { background: #fff3e0; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <!-- Judul dan nama developer -->
+        <div class="judul-container">
+            <h1><span>🎮</span> TEBAK KATA</h1>
+            <p class="developer">Developer: Rian</p>
+        </div>
+        
+        <img src="foto-profil.png" alt="Foto Profil" class="foto-profil">
+
+        <input type="text" id="nama" placeholder="Masukkan nama kamu dulu ya!">
+        <div class="peringatan" id="pesan-peringatan">⚠️ HARAP ISI NAMA PENGGUNA DULU!</div>
+
+        <div class="info-kategori" id="info-kategori">🎯 KAMU AKAN MENEBAK: <span id="nama-kategori"></span></div>
+
+        <div class="info-kata-kategori" id="info-kata-kategori">📌 KATEGORI KATA: <span id="nama-kata-kategori"></span></div>
+
+        <div class="kategori">
+            <button class="katBtn active" onclick="pilihKat('semua')">SEMUA</button>
+            <button class="katBtn" onclick="pilihKat('buah')">BUAH</button>
+            <button class="katBtn" onclick="pilihKat('hewan')">HEWAN</button>
+            <button class="katBtn" onclick="pilihKat('kendaraan')">KENDARAAN</button>
+            <button class="katBtn" onclick="pilihKat('profesi')">PROFESI</button>
+        </div>
+
+        <div id="info">
+            <div>❤️ Nyawa: <span id="nyawa">5</span></div>
+            <div>⭐ Skor: <span id="skor">0</span></div>
+        </div>
+
+        <div id="kata">_ _ _ _</div>
+
+        <div class="huruf">
+            <button class="hBtn">A</button><button class="hBtn">B</button><button class="hBtn">C</button><button class="hBtn">D</button><button class="hBtn">E</button>
+            <button class="hBtn">F</button><button class="hBtn">G</button><button class="hBtn">H</button><button class="hBtn">I</button><button class="hBtn">J</button>
+            <button class="hBtn">K</button><button class="hBtn">L</button><button class="hBtn">M</button><button class="hBtn">N</button><button class="hBtn">O</button>
+            <button class="hBtn">P</button><button class="hBtn">Q</button><button class="hBtn">R</button><button class="hBtn">S</button><button class="hBtn">T</button>
+            <button class="hBtn">U</button><button class="hBtn">V</button><button class="hBtn">W</button><button class="hBtn">X</button><button class="hBtn">Y</button><button class="hBtn">Z</button>
+        </div>
+
+        <div id="hasil"></div>
+
+        <button id="mulai" class="btn" onclick="mulaiGame()">Mulai Bermain 🚀</button>
+        <button id="ulang" class="btn" onclick="ulangGame()">Main Lagi 🔄</button>
+    </div>
+
+    <div class="box">
+        <h2>🏆 LEADERBOARD</h2>
+        <div class="leader rank1"><span>#1</span><span>Rian</span><span>UNLIMITED</span></div>
+        <div class="leader rank2"><span>#2</span><span>Rio</span><span>385</span></div>
+        <div class="leader rank3"><span>#3</span><span>Mala</span><span>350</span></div>
+        <div class="leader"><span>#4</span><span>Kim</span><span>230</span></div>
+        <div class="leader"><span>#5</span><span>Luca</span><span>200</span></div>
+    </div>
+
+    <script>
+        const dataKata = {
+            semua: ["MANGGA", "PISANG", "SEPEDA", "MOBIL", "SINGA", "APEL", "AYAM", "GURU", "DOKTER"],
+            buah: ["MANGGA", "PISANG", "APEL", "JERUK", "SEMANGKA"],
+            hewan: ["SINGA", "AYAM", "KUCING", "ANJING", "GAJAH"],
+            profesi: ["GURU", "DOKTER", "PERAWAT", "POLISI"],
+            kendaraan: ["SEPEDA", "MOBIL", "MOTOR", "KERETA"]
+        };
+
+        const namaKategori = {
+            semua: "SEMUA KATEGORI",
+            buah: "BUAH-BUAHAN",
+            hewan: "HEWAN-HEWAN",
+            profesi: "PEKERJAAN/PROFESI",
+            kendaraan: "KENDARAAN"
+        };
+
+        let katSekarang = "semua";
+        let kata, tampilan, nyawa, skor, nama, kataKategori;
+
+        function pilihKat(kat) {
+            katSekarang = kat;
+            document.querySelectorAll('.katBtn').forEach(b => b.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+
+        function cekKategoriKata(kataYangKeluar) {
+            if (dataKata.buah.includes(kataYangKeluar)) return "buah";
+            if (dataKata.hewan.includes(kataYangKeluar)) return "hewan";
+            if (dataKata.profesi.includes(kataYangKeluar)) return "profesi";
+            if (dataKata.kendaraan.includes(kataYangKeluar)) return "kendaraan";
+            return "lainnya";
+        }
+
+        function mulaiGame() {
+            nama = document.getElementById('nama').value.trim();
+            if (!nama) {
+                document.getElementById('pesan-peringatan').style.display = 'block';
+                document.getElementById('info-kategori').style.display = 'none';
+                document.getElementById('info-kata-kategori').style.display = 'none';
+                return;
+            }
+            document.getElementById('pesan-peringatan').style.display = 'none';
+            
+            document.getElementById('info-kategori').style.display = 'block';
+            document.getElementById('nama-kategori').textContent = namaKategori[katSekarang];
+
+            kata = dataKata[katSekarang][Math.floor(Math.random() * dataKata[katSekarang].length)];
+            kataKategori = cekKategoriKata(kata);
+            
+            tampilan = Array(kata.length).fill("_");
+            nyawa = 5;
+            skor = 0;
+            document.getElementById('kata').textContent = tampilan.join(' ');
+            document.getElementById('nyawa').textContent = nyawa;
+            document.getElementById('skor').textContent = skor;
+            document.getElementById('hasil').style.display = 'none';
+            document.getElementById('ulang').style.display = 'block';
+            document.querySelectorAll('.hBtn').forEach(b => b.disabled = false);
+
+            document.getElementById('info-kata-kategori').style.display = 'block';
+            document.getElementById('nama-kata-kategori').textContent = namaKategori[kataKategori] || "KATEGORI LAINNYA";
+        }
+
+        function ulangGame() {
+            nama = document.getElementById('nama').value.trim();
+            if (!nama) {
+                document.getElementById('pesan-peringatan').style.display = 'block';
+                document.getElementById('ulang').style.display = 'none';
+                document.getElementById('info-kategori').style.display = 'none';
+                document.getElementById('info-kata-kategori').style.display = 'none';
+                return;
+            }
+            document.getElementById('pesan-peringatan').style.display = 'none';
+            
+            document.getElementById('info-kategori').style.display = 'block';
+            document.getElementById('nama-kategori').textContent = namaKategori[katSekarang];
+
+            kata = dataKata[katSekarang][Math.floor(Math.random() * dataKata[katSekarang].length)];
+            kataKategori = cekKategoriKata(kata);
+            
+            tampilan = Array(kata.length).fill("_");
+            nyawa = 5;
+            skor = 0;
+            document.getElementById('kata').textContent = tampilan.join(' ');
+            document.getElementById('nyawa').textContent = nyawa;
+            document.getElementById('skor').textContent = skor;
+            document.getElementById('hasil').style.display = 'none';
+            document.querySelectorAll('.hBtn').forEach(b => b.disabled = false);
+
+            document.getElementById('info-kata-kategori').style.display = 'block';
+            document.getElementById('nama-kata-kategori').textContent = namaKategori[kataKategori] || "KATEGORI LAINNYA";
+        }
+
+        document.querySelectorAll('.hBtn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const h = this.textContent;
+                this.disabled = true;
+                let ada = false;
+                for (let i=0; i<kata.length; i++) {
+                    if (kata[i] === h) {
+                        tampilan[i] = h;
+                        ada = true;
+                    }
+                }
+                if (ada) {
+                    skor += 10;
+                    document.getElementById('skor').textContent = skor;
+                    document.getElementById('kata').textContent = tampilan.join(' ');
+                    if (!tampilan.includes('_')) {
+                        skor += 25;
+                        document.getElementById('skor').textContent = skor;
+                        document.getElementById('hasil').textContent = "SELAMAT " + nama + "! KAMU MENANG! SKOR: " + skor;
+                        document.getElementById('hasil').className = 'menang';
+                        document.getElementById('hasil').style.display = 'block';
+                        nonaktifkanTombol();
+                    }
+                } else {
+                    nyawa -= 1;
+                    document.getElementById('nyawa').textContent = nyawa;
+                    if (nyawa === 0) {
+                        document.getElementById('hasil').textContent = "MAAF " + nama + "! KALAH. KATA BENAR: " + kata;
+                        document.getElementById('hasil').className = 'kalah';
+                        document.getElementById('hasil').style.display = 'block';
+                        nonaktifkanTombol();
+                    }
+                }
+            });
+        });
+
+        function nonaktifkanTombol() {
+            document.querySelectorAll('.hBtn').forEach(b => b.disabled = true);
+        }
+    </script>
+</body>
+</html>
